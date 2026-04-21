@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para meu amor 💖</title>
+    <style>
+        /* ESTILO BASE */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #fff0f3;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            transition: background 2s ease;
+        }
+
+        /* CONTAINER DO LIVRO */
+        #book-container {
+            width: 90%;
+            max-width: 340px;
+            height: 400px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* PÁGINAS */
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: white;
+            padding: 30px;
+            box-sizing: border-box;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            display: none; /* Escondido por padrão */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 1px solid #ffeef2;
+        }
+
+        /* PÁGINA ATIVA */
+        .page.active { 
+            display: flex; 
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        /* BOTÕES */
+        .btn {
+            background: #ff4081;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            margin-top: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 64, 129, 0.3);
+        }
+
+        /* ESPAÇO FINAL */
+        #universe {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at center, #1b2735 0%, #000000 100%);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        .love-text {
+            color: white;
+            font-size: 3rem;
+            font-weight: 900;
+            text-align: center;
+            text-shadow: 0 0 10px #fff, 0 0 20px #ff4081, 0 0 40px #ff4081;
+            animation: pulseLove 2s infinite alternate;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite;
+        }
+
+        /* ANIMAÇÕES */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes pulseLove {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        .btn {
+            display: inline-block;
+            margin-right: 5px ;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="book-container">
+        <div class="page active" id="p0">
+            <h2 style="color: #d81b60;">Para meu amor ❤️</h2>
+            <p>Preparei uma surpresa... abre pra ver?</p>
+            <button class="btn" onclick="goToPage(1)"> Abrir livro </button>
+            
+            <p7> você é obrigada a ver <3
+                 </p7>
+
+        </div>
+
+        <div class="page" id="p1">
+            <h1> O teu sorriso </h1>
+            <p1> ele tem um jeito de mudar completamente o meu dia</p1>
+            <p2>quando você sorri , parece que tudo fica mais leve, mais bonito..</p2>
+            <p3>é impossivel naõ sorrir junto</p3>
+            <button class="btn" onclick="goToPage(2)">Próxima</button>
+        </div>
+
+        <div class="page" id="p2">
+            <h1> Os teus olhos </h1>
+            <p1> eu me perco facil neles</p1>
+            <p2> Eles tem algo que me acalma, que me prende.</p2>
+            <P3> como se eu pudesse ficar olhando pra sempre e ainda não seria o suficiente...</P3>
+            <button class="btn" onclick="goToPage(3)">Próxima</button>
+        </div>
+
+        <div class="page" id="p3">
+            <h1> você  </H1>
+            <p1>Mas não é só isso.</p1>
+            <p2> você e incrivel de um jeito que nem da pra explicar direito</p2>
+            <p3>Seu jeitinho, suas manias,e até suas imperfeições</p3>
+            <p4> é exatamente isso que faz eu gostar tanto de você</p4>
+            <button class="btn" onclick="goToPage(4)">Próxima</button>
+        </div>
+
+        <div class="page" id="p4">
+            <h1> Sempre..</h1>
+            <p1> Quando eu te vejo..</p1>
+            <p2> meu coração acelera sem nem pedir,</p2>
+            <p3>minha mente ate tenta reagir.. mas eu travo</p3>
+            <p4> e no meio disso tudo, eu so percebo o quanto voce mexe comigo.</p4>
+            <button class="btn" onclick="goToPage(5)">Próxima</button>
+        </div>
+
+        <div class="page" id="p5">
+            <h1> ❤️ </h1>
+            <p1> Desculpa por as vezes eu nao ter atitude... da vergonha kkk <br> mas não é falta de sentimento. é só porque voce mexe muito comigo. Eu gosto muito de você,
+            vou melhorar...e eu não quero te perder. Ter você na minha vida signifca muito ❤️</p1>
+            <P2> Saiba que...</P2>
+            <button class="btn" onclick="startUniverse()">Clique aqui</button>
+        </div>
+    </div>
+
+    <div id="universe">
+        <div class="love-text">EU TE AMO</div>
+    </div>
+
+            <script> 
+        
+        // Função para mudar as páginas
+        function goToPage(pageNum) {
+            // Esconde todas as páginas
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+
+            // Mostra a página pedida
+            const target = document.getElementById('p' + pageNum);
+            if (target) {
+                target.classList.add('active');
+            }
+        }
+
+        // Função para a animação final
+        function startUniverse() {
+            const book = document.getElementById('book-container');
+            const universe = document.getElementById('universe');
+            
+            // Some com o livro
+            book.style.opacity = '0';
+            
+            setTimeout(() => {
+                book.style.display = 'none';
+                universe.style.display = 'flex';
+                
+                // Cria as estrelas
+                for (let i = 0; i < 150; i++) {
+                    let star = document.createElement('div');
+                    star.className = 'star';
+                    let size = Math.random() * 3 + 'px';
+                    star.style.width = size;
+                    star.style.height = size;
+                    star.style.left = Math.random() * 100 + 'vw';
+                    star.style.top = Math.random() * 100 + 'vh';
+                    star.style.setProperty('--duration', (Math.random() * 3 + 1) + 's');
+                    universe.appendChild(star);
+                }
+
+                // Aparece o universo
+                setTimeout(() => {
+                    universe.style.opacity = '1';
+                    document.body.style.background = "black";
+                }, 100);
+            }, 1000);
+        } 
+        
+     
+    </script>
+
+</body>
+</html>>
+ 
+
